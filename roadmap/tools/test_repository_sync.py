@@ -53,6 +53,7 @@ class RepositoryInventory(unittest.TestCase):
                      'roadmap/tools/test_https_journey_ui.js',
                      'roadmap/tools/checkpoint_data.py',
                      'roadmap/tools/validate_materials.py',
+                     'roadmap/tools/test_cpp_syntax.py',
                      'roadmap/tools/test_publication.py',
                      'roadmap/tools/sync_repository.py',
                      'roadmap/tools/test_repository_sync.py'):

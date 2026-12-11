@@ -45,6 +45,18 @@ class Publication(unittest.TestCase):
         self.assertIn('roadmap/cpp_backend_roadmap.html', self.files['index.html'].decode())
         self.assertIn('location.search + location.hash', self.files['index.html'].decode())
 
+    def test_syntax_reference_is_offline_ready_and_separate_from_station_progress(self):
+        name = 'roadmap/cpp_syntax.html'
+        self.assertIn(name, self.files)
+        self.assertNotIn('cpp_syntax.html', {s['meta']['sourceFile'] for s in self.stations})
+        for asset in ('assets/cpp-syntax.css', 'assets/cpp-syntax-return.js'):
+            self.assertEqual(self.files['roadmap/' + asset], public.source_bytes(asset))
+            self.assertIn(asset.encode(), self.files[name])
+        self.assertEqual(self.files[name], secure_html(public.source_bytes('cpp_syntax.html'),
+                                                      name=name, files=self.files))
+        self.assertNotRegex(self.files[name].decode(), r'<(?:script|link|img)\b[^>]+(?:src|href)="(?:https?:)?//')
+        self.assertFalse(any('authoring' in Path(path).parts for path in self.files))
+
     def test_https_journey_is_shipped_with_local_dependencies_not_its_template(self):
         name = 'roadmap/https_journey_lab.html'
         self.assertIn(name, self.files)

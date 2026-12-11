@@ -1551,9 +1551,12 @@
         if (event) event.preventDefault();
         focusReading();
       } }, "Перейти к материалу") : null,
+      readerPilot ? h("nav", { className: "reader-quick-nav", "aria-label": "Курс и справка" },
+        h("a", { className: "reader-brand", href: "cpp_backend_roadmap.html" }, "К программе курса"),
+        h("a", { className: "reader-syntax-link", href: "cpp_syntax.html?from=station", target: "_blank", rel: "noopener", title: "Открыть шпаргалку отдельно, сохранив место чтения" },
+          "Синтаксис C++", h("span", { "aria-hidden": true }, " ↗"), h("span", { className: "map-sr" }, " — в новой вкладке или окне"))) : null,
       readerPilot ? h("header", { className: "reader-header" },
         h("div", { className: "edition-running-title" },
-          h("a", { className: "reader-brand", href: "cpp_backend_roadmap.html" }, "К программе курса"),
           h("h1", { className: "reader-course-title" }, h("span", null, "Станция " + stationDisplayNumber()), " · ", meta.title)),
         h("details", { className: "reader-options" }, h("summary", null,
           h("span", { "aria-hidden": true, className: "edition-aa" }, "Аа"), "Вид текста"),

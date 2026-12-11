@@ -106,7 +106,7 @@
 .reading-scene .rs-guide {justify-content:space-between;font-size:.88rem;color:var(--rs-muted)}
 .course-reader .reading-scene .rs-guide button {border:0;color:var(--course-accent,#9bd3e1);text-decoration:underline;text-underline-offset:.17em}
 .reading-scene .rs-track {position:relative;min-width:0;overflow-anchor:none}
-.reading-scene .rs-stage {position:sticky;top:max(.35rem,env(safe-area-inset-top));z-index:2;align-self:start;min-width:0;background:var(--rs-paper)}
+.reading-scene .rs-stage {position:sticky;top:max(.35rem,env(safe-area-inset-top),var(--reader-tools-space,0px));z-index:2;align-self:start;min-width:0;background:var(--rs-paper)}
 .course-reader .reading-scene .rs-beats,.course-reader .reading-scene .rs-timelist {list-style:none;margin:0;padding:0}
 .course-reader .reading-scene .rs-beats li {
   position:relative;margin:0;padding:1rem 0 clamp(1.6rem,12vh,6.5rem) .95rem;border-inline-start:1px solid var(--rs-line);
@@ -126,7 +126,7 @@
 .reading-scene .rs-unpinned .rs-beats li {padding-bottom:.9rem}
 @container reading-scene (min-width:40rem) {
   .reading-scene .rs-track {display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:1.15rem;align-items:start}
-  .reading-scene .rs-stage {top:clamp(1rem,12vh,6rem)}
+  .reading-scene .rs-stage {top:max(clamp(1rem,12vh,6rem),var(--reader-tools-space,0px))}
   .course-reader .reading-scene .rs-beats li:not(:last-child) {padding-bottom:clamp(2rem,20vh,9rem)}
 }
 .course-reader .reading-scene .rs-matrix {width:100%;margin:.7rem 0 1rem;border-collapse:collapse;table-layout:fixed;color:var(--rs-ink);font:inherit}

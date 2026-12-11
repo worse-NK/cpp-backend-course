@@ -58,6 +58,13 @@ const plannedPreview = updated.find(n => n.props.className === 'edition-leaf' &&
 assert(plannedPreview && textOf(plannedPreview).includes('В плане'), 'Preview status must follow availability');
 planned.station = savedStation;
 const stages = tree.filter(n => n.type === Stage);
+const firstStops = tree.find(n => n.props.className === 'home-group-stages').children;
+const syntax = firstStops[0];
+assert(syntax.type === 'a' && syntax.props.href === 'cpp_syntax.html' && !syntax.props.target &&
+    textOf(syntax).includes('Шпаргалка по синтаксису C++') && textOf(syntax).includes('по желанию') &&
+    tree.filter(n => n.props.href === 'cpp_syntax.html').length === 1,
+    'Optional syntax lookup links directly to the sheet, before station 0 and outside station totals');
+assert(firstStops[1].props.stage.id === 'oop-basics', 'Station 0 follows the optional reference');
 assert(stages.length === DATA.stages.length, 'Every stage must appear once');
 assert(new Set(stages.map(n => n.props.stage.id)).size === DATA.stages.length, 'No duplicated stage');
 const ids = new Set(tree.map(n => n.props.id).filter(Boolean));

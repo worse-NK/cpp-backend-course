@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ru" class="course-dark">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-course-security="1" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; script-src &#x27;self&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob:; connect-src &#x27;none&#x27;; worker-src &#x27;self&#x27; blob:; frame-src &#x27;self&#x27;; form-action &#x27;none&#x27;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18252f">
+  <title>Синтаксис C++ — краткая памятка</title>
+  <link rel="stylesheet" href="assets/course-theme.css">
+  <link rel="stylesheet" href="assets/cpp-syntax.css">
+  <script defer src="assets/cpp-syntax-return.js"></script>
+</head>
+<body class="course-dark">
+  <a class="skip" href="#program">К примерам</a>
+  <nav class="sheet-actions" aria-label="Навигация по курсу">
+    <a href="cpp_backend_roadmap.html#syntax-reference-stop">← К программе</a>
+    <button type="button" data-return-reading hidden>Вернуться к чтению</button>
+    <span role="status" data-return-hint></span>
+  </nav>
+  <header class="mast">
+    <h1>Синтаксис C++</h1>
+    <p>Памятка перед станцией 0 <span>C++20 / C++23</span></p>
+  </header>
+  <div class="sheet">
+    <nav class="sheet-index" aria-labelledby="topics">
+      <h2 id="topics" tabindex="-1">Найти запись</h2>
+      <p class="shortcuts"><a href="#auto">auto</a><a href="#lambdas">Лямбды</a><a href="#pointer-const">const и *</a></p>
+      <details class="topic-group" open>
+        <summary>Основные записи</summary>
+        <ul>
+          <li><a href="#program">Программа и вывод</a></li>
+          <li><a href="#values">Переменные</a></li>
+          <li><a href="#literals">Числа, символы, строки</a></li>
+          <li><a href="#arithmetic">Деление и static_cast</a></li>
+          <li><a href="#bits">Битовые флаги</a></li>
+        </ul>
+      </details>
+      <details class="topic-group">
+        <summary>Условия и циклы</summary>
+        <ul>
+          <li><a href="#branch">if и else</a></li>
+          <li><a href="#conditions">&amp;&amp;, || и ? :</a></li>
+          <li><a href="#switch">switch, case и break</a></li>
+          <li><a href="#loop">Массив, for и while</a></li>
+        </ul>
+      </details>
+      <details class="topic-group">
+        <summary>Имена и типы</summary>
+        <ul>
+          <li><a href="#reference">Значение и ссылка</a></li>
+          <li><a href="#pointer">Указатель и nullptr</a></li>
+          <li><a href="#pointer-const">const у указателя</a></li>
+          <li><a href="#auto">auto, auto&amp; и const auto&amp;</a></li>
+          <li><a href="#bindings">auto [a, b]: разбор пары</a></li>
+          <li><a href="#names">namespace, using и ::</a></li>
+          <li><a href="#enums">enum class</a></li>
+          <li><a href="#constants">const и constexpr</a></li>
+        </ul>
+      </details>
+      <details class="topic-group">
+        <summary>Функции</summary>
+        <ul>
+          <li><a href="#function">Параметры и return</a></li>
+          <li><a href="#function-forms">Перегрузка и аргумент по умолчанию</a></li>
+          <li><a href="#lambdas">Лямбды и захваты</a></li>
+          <li><a href="#templates">Шаблон функции</a></li>
+          <li><a href="#exceptions">try, throw и catch</a></li>
+        </ul>
+      </details>
+      <details class="topic-group">
+        <summary>Стандартная библиотека</summary>
+        <ul>
+          <li><a href="#library">std::string и std::vector</a></li>
+          <li><a href="#input">std::cin и getline</a></li>
+          <li><a href="#vector-access">Размер, [] и at()</a></li>
+          <li><a href="#iterators">Итераторы и std::find</a></li>
+          <li><a href="#associative">std::map и std::set</a></li>
+          <li><a href="#optional">std::optional и nullopt</a></li>
+        </ul>
+      </details>
+    </nav>
+    <main>
+      <section aria-labelledby="program">
+        <div class="section-head"><h2 id="program" tabindex="-1">Программа и вывод</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Полная программа</figcaption>
+            <pre><code><span class="kw">#include</span> <span class="lit">&lt;iostream&gt;</span>
+
+<span class="type">int</span> main() {
+    std::cout &lt;&lt; <span class="num">7</span> &lt;&lt; <span class="lit">'\n'</span>;
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>int main() { … }</code></dt><dd>Функция, которую вызывают при запуске программы. В скобках <code>{ }</code> — её тело.</dd>
+            <dt><code>#include &lt;iostream&gt;</code></dt><dd>Подключает заголовок с именем <code>std::cout</code> — стандартным потоком вывода.</dd>
+            <dt><code>std::cout &lt;&lt; 7 &lt;&lt; '\n';</code></dt><dd>Вывести число 7 и перевести строку. Префикс <code>std::</code> выбирает имя из стандартной библиотеки.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="values">
+        <div class="section-head"><h2 id="values" tabindex="-1">Переменные</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Фрагмент внутри функции</figcaption>
+            <pre><code><span class="type">int</span> left{<span class="num">8</span>};
+<span class="kw">const</span> <span class="type">int</span> order{<span class="num">2</span>};
+left -= order;
+<span class="type">bool</span> empty = (left == <span class="num">0</span>);</code></pre>
+          </figure>
+          <dl>
+            <dt><code>int</code> и <code>const int</code></dt><dd>Целое число; с <code>const</code> его значение после создания менять нельзя.</dd>
+            <dt><code>{8}</code> и <code>-=</code></dt><dd>Фигурные скобки задают начальное значение, а <code>left -= order</code> вычитает заказ из остатка.</dd>
+            <dt><code>bool</code> и <code>==</code></dt><dd>Сравнение на равенство даёт значение типа <code>bool</code>: <code>true</code> («истина») или <code>false</code> («ложь»).</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="literals">
+        <div class="section-head"><h2 id="literals" tabindex="-1">Как записать число, символ и строку</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure><figcaption>Фрагмент внутри функции</figcaption><pre><code><span class="type">int</span> count = <span class="num">1'000</span>;
+<span class="type">unsigned</span> flags = <span class="num">0b1010u</span>;
+<span class="type">double</span> rate = <span class="num">0.25</span>;
+<span class="type">char</span> grade = <span class="lit">'A'</span>;
+<span class="kw">const</span> <span class="type">char</span> text[] = <span class="lit">"A"</span>;</code></pre></figure>
+          <dl>
+            <dt><code>1'000</code>, <code>0b1010</code>, <code>0xA</code></dt><dd>Апостроф разделяет цифры для чтения. Последние две записи — число 10 в двоичной и шестнадцатеричной системах.</dd>
+            <dt><code>10u</code>, <code>10LL</code>, <code>0.25f</code></dt><dd>У этих значений типы <code>unsigned int</code>, <code>long long</code> и <code>float</code>. Без <code>f</code> у числа <code>0.25</code> тип <code>double</code>.</dd>
+            <dt><code>'A'</code> и <code>"A"</code></dt><dd>Первое — один <code>char</code>. Второе — строковый литерал: в массиве два элемента, <code>'A'</code> и завершающий <code>'\0'</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="arithmetic">
+        <div class="section-head"><h2 id="arithmetic" tabindex="-1">Деление и приведение типа</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure><figcaption>Фрагмент внутри функции</figcaption><pre><code><span class="type">int</span> sum = <span class="num">5</span>, count = <span class="num">2</span>;
+<span class="type">double</span> a = sum / count;
+<span class="type">double</span> b = <span class="kw">static_cast</span>&lt;<span class="type">double</span>&gt;(sum) / count;
+<span class="type">int</span> rest = sum % count;</code></pre></figure>
+          <dl>
+            <dt><code>sum / count</code></dt><dd>Оба операнда целые: дробная часть отбрасывается ещё до присваивания. В <code>a</code> окажется <code>2.0</code>.</dd>
+            <dt><code>static_cast&lt;double&gt;(sum)</code></dt><dd>Для деления берём число <code>5.0</code>, не меняя саму <code>sum</code>. Поэтому в <code>b</code> окажется <code>2.5</code>.</dd>
+            <dt><code>sum % count</code></dt><dd>Остаток от целочисленного деления; здесь <code>1</code>. Для целых делитель у <code>/</code> и <code>%</code> не должен быть нулём.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="bits">
+        <div class="section-head"><h2 id="bits" tabindex="-1">Битовые флаги: проверить, включить, снять</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure><figcaption>Фрагмент внутри функции</figcaption><pre><code><span class="type">unsigned</span> flags = <span class="num">0b001u</span>;
+<span class="kw">const</span> <span class="type">unsigned</span> write = <span class="num">1u</span> &lt;&lt; <span class="num">1</span>;
+flags |= write;
+<span class="type">bool</span> enabled = (flags &amp; write) != <span class="num">0</span>;
+flags &amp;= ~write;</code></pre></figure>
+          <dl>
+            <dt><code>1u &lt;&lt; 1</code></dt><dd>Сдвиг на одну позицию влево: получаем маску <code>0b010u</code> с одним установленным битом.</dd>
+            <dt><code>|</code>, <code>&amp;</code>, <code>~</code>, <code>^</code></dt><dd>Работают с отдельными битами. <code>|= write</code> включает бит, <code>&amp;= ~write</code> снимает, <code>^= write</code> переключил бы его.</dd>
+            <dt><code>(flags &amp; write) != 0</code></dt><dd>Проверяет бит до его снятия. Скобки важны: без них сначала вычислялось бы <code>write != 0</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="branch">
+        <div class="section-head"><h2 id="branch" tabindex="-1">Условие</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Фрагмент внутри функции</figcaption>
+            <pre><code><span class="type">int</span> left{<span class="num">1</span>};
+<span class="type">bool</span> sold;
+<span class="kw">if</span> (left &gt; <span class="num">0</span>) {
+    --left;
+    sold = <span class="kw">true</span>;
+} <span class="kw">else</span> {
+    sold = <span class="kw">false</span>;
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>if (…) { … } else { … }</code></dt><dd>При истинном условии выполняется первый блок; иначе — второй.</dd>
+            <dt><code>--left</code></dt><dd>Уменьшить значение на один. Запись <code>++left</code> увеличила бы его на один.</dd>
+            <dt><code>sold = true;</code></dt><dd>Один знак <code>=</code> между переменной и значением здесь означает присваивание, а не сравнение.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="conditions">
+        <div class="section-head"><h2 id="conditions" tabindex="-1">Объединить проверки или выбрать значение</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure><figcaption>Фрагмент внутри функции</figcaption><pre><code><span class="type">int</span> used = <span class="num">2</span>, limit = <span class="num">0</span>;
+<span class="type">bool</span> full = limit != <span class="num">0</span> &amp;&amp; used / limit &gt;= <span class="num">1</span>;
+<span class="type">bool</span> stop = !limit || full;
+<span class="type">int</span> free = stop ? <span class="num">0</span> : limit - used;</code></pre></figure>
+          <dl>
+            <dt><code>a &amp;&amp; b</code> и <code>a || b</code></dt><dd>Для встроенного «и» правую часть пропускают, если слева ложь; для «или» — если слева истина. Здесь до деления на ноль дело не доходит.</dd>
+            <dt><code>!</code> и <code>!=</code></dt><dd><code>!limit</code> для целого означает «значение равно нулю»; <code>limit != 0</code> — «значение не равно нулю».</dd>
+            <dt><code>условие ? a : b</code></dt><dd>Выражение возвращает значение выбранной ветви. Здесь <code>stop</code> истинно, поэтому <code>free</code> получит <code>0</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="switch">
+        <div class="section-head"><h2 id="switch" tabindex="-1">Несколько вариантов: switch</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure><figcaption>Фрагмент внутри функции</figcaption><pre><code><span class="type">char</span> command = <span class="lit">'+'</span>;
+<span class="type">int</span> value = <span class="num">4</span>;
+<span class="kw">switch</span> (command) {
+    <span class="kw">case</span> <span class="lit">'+'</span>: ++value; <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="lit">'-'</span>: --value; <span class="kw">break</span>;
+    <span class="kw">default</span>: value = <span class="num">0</span>;
+}</code></pre></figure>
+          <dl>
+            <dt><code>case</code> и <code>default</code></dt><dd><code>switch</code> переходит к совпавшей метке, иначе — к <code>default</code>, если она есть.</dd>
+            <dt><code>break</code></dt><dd>Здесь выходит из <code>switch</code>, оставляя <code>value == 5</code>. Сама метка <code>case</code> выполнение предыдущей ветви не останавливает.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="loop">
+        <div class="section-head"><h2 id="loop" tabindex="-1">Массив и циклы</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Фрагмент внутри функции</figcaption>
+            <pre><code><span class="type">int</span> sales[<span class="num">3</span>]{<span class="num">2</span>, <span class="num">1</span>, <span class="num">4</span>};
+<span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; ++i) {
+    ++sales[i];
+}
+
+<span class="type">int</span> total{<span class="num">0</span>};
+<span class="kw">for</span> (<span class="type">int</span> n : sales) {
+    total += n;
+}
+<span class="kw">while</span> (total &gt; <span class="num">0</span>) {
+    --total;
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>sales[i]</code></dt><dd>Элемент по индексу <code>i</code>. В массиве из трёх элементов допустимы индексы 0, 1 и 2.</dd>
+            <dt><code>for (старт; условие; шаг)</code></dt><dd>Выполнить старт один раз, проверять условие до каждого прохода, делать шаг после тела цикла.</dd>
+            <dt><code>for (int n : sales)</code></dt><dd>По очереди брать копию каждого числа из массива; <code>total += n</code> прибавляет её к сумме.</dd>
+            <dt><code>while (условие)</code></dt><dd>Повторять блок, пока условие истинно; проверка — до каждого прохода.</dd>
+            <dt><code>continue;</code> и <code>break;</code></dt><dd>В теле цикла <code>continue</code> пропустит остаток текущего прохода (в обычном <code>for</code> шаг всё равно выполнится). <code>break</code> выйдет из ближайшего цикла или <code>switch</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="reference">
+        <div class="section-head"><h2 id="reference" tabindex="-1">Копия и ссылка</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Фрагмент внутри функции</figcaption>
+            <pre><code><span class="type">int</span> left{<span class="num">3</span>};
+<span class="type">int</span> copy = left;
+<span class="type">int</span>&amp; same = left;
+<span class="kw">const</span> <span class="type">int</span>&amp; view = left;
+
+copy = <span class="num">8</span>;
+same = <span class="num">2</span>;</code></pre>
+          </figure>
+          <dl>
+            <dt><code>int copy</code></dt><dd>Копия — отдельное число: <code>copy = 8;</code> не меняет <code>left</code>.</dd>
+            <dt><code>int&amp; same</code></dt><dd>Ссылка — другое имя для <code>left</code>: <code>same = 2;</code> меняет саму <code>left</code>.</dd>
+            <dt><code>const int&amp; view</code></dt><dd>Через эту ссылку можно читать <code>left</code>, но нельзя её менять.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="pointer">
+        <div class="section-head"><h2 id="pointer" tabindex="-1">Указатель</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Фрагмент внутри функции</figcaption>
+            <pre><code><span class="type">int</span> left{<span class="num">3</span>};
+<span class="type">int</span>* p = &amp;left;
+*p = <span class="num">2</span>;
+p = <span class="kw">nullptr</span>;</code></pre>
+          </figure>
+          <dl>
+            <dt><code>int* p</code> и <code>&amp;left</code></dt><dd><code>p</code> — указатель на целое; выражение <code>&amp;left</code> даёт адрес <code>left</code>.</dd>
+            <dt><code>*p = 2;</code></dt><dd>Записать число в объект по адресу: здесь меняется <code>left</code>, а не <code>p</code>.</dd>
+            <dt><code>p = nullptr;</code></dt><dd>Указатель больше ни на что не указывает. Читать или писать через него теперь нельзя.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="pointer-const">
+        <div class="section-head"><h2 id="pointer-const" tabindex="-1">Указатель: к чему относится const?</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure><figcaption>Фрагмент внутри функции</figcaption><pre><code><span class="type">int</span> a = <span class="num">3</span>, b = <span class="num">7</span>;
+<span class="kw">const</span> <span class="type">int</span>* view = &amp;a;
+view = &amp;b;
+
+<span class="type">int</span>* <span class="kw">const</span> fixed = &amp;a;
+*fixed = <span class="num">5</span>;</code></pre></figure>
+          <dl>
+            <dt><code>const int* view</code></dt><dd>Адрес в <code>view</code> можно заменить, но менять число через <code>*view</code> нельзя. <code>int const*</code> означает то же самое.</dd>
+            <dt><code>int* const fixed</code></dt><dd>Адрес закреплён за <code>fixed</code>, а число по этому адресу менять можно. Если написать <code>const int* const</code>, действуют оба ограничения.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="auto">
+        <div class="section-head"><h2 id="auto" tabindex="-1">auto: какой тип получится?</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Одно число, три объявления</figcaption>
+            <pre><code><span class="type">int</span> stock{<span class="num">5</span>};
+<span class="kw">auto</span> copy = stock;
+<span class="kw">auto</span>&amp; edit = stock;
+<span class="kw">const auto</span>&amp; view = stock;
+
+++edit;</code></pre>
+          </figure>
+          <dl>
+            <dt><code>auto copy = stock;</code></dt><dd>Компилятор выводит тип из начального значения. Здесь <code>copy</code> — отдельный <code>int</code>: после <code>++edit</code> в нём всё ещё 5.</dd>
+            <dt><code>auto&amp; edit</code> и <code>const auto&amp; view</code></dt><dd>Обе ссылки ведут к <code>stock</code>. Через <code>edit</code> его можно изменить; через <code>view</code> — только прочитать, теперь это 6.</dd>
+            <dt><code>auto n{3};</code> и <code>auto list = {3};</code></dt><dd>У <code>n</code> тип <code>int</code>. У <code>list</code> тип <code>std::initializer_list&lt;int&gt;</code>: это список с одним числом (заголовок <code>&lt;initializer_list&gt;</code>).</dd>
+          </dl>
+        </div>
+        <p class="further">В учебнике: <a href="cpp_station1_modern_cpp.html#section=modern-syntax">как auto работает в цикле по контейнеру</a>.</p>
+      </section>
+      <section aria-labelledby="bindings">
+        <div class="section-head"><h2 id="bindings" tabindex="-1">Дать имена элементам пары: auto [a, b]</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Внутри функции · заголовок <code>&lt;utility&gt;</code></figcaption>
+            <pre><code>std::pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt; seat{<span class="num">2</span>, <span class="num">7</span>};
+<span class="kw">auto</span> [row, number] = seat;
+<span class="kw">auto</span>&amp; [r, n] = seat;
+
+number = <span class="num">9</span>;
+n = <span class="num">8</span>;</code></pre>
+          </figure>
+          <dl>
+            <dt><code>auto [row, number] = seat;</code></dt><dd>Скопировать пару и дать имена её частям: <code>row</code> — ряд, <code>number</code> — место. Запись <code>number = 9</code> меняет только копию.</dd>
+            <dt><code>auto&amp; [r, n] = seat;</code></dt><dd>Дать имена частям исходной пары. Запись <code>n = 8</code> меняет <code>seat.second</code>; в <code>seat.first</code> остаётся 2.</dd>
+            <dt><code>const auto&amp; [r, n] = seat;</code></dt><dd>Вариант для чтения той же пары без копирования и без записи через <code>r</code> и <code>n</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="names">
+        <div class="section-head"><h2 id="names" tabindex="-1">Пространство имён и псевдоним типа</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Объявления вне функции</figcaption>
+            <pre><code><span class="kw">namespace</span> cinema {
+    <span class="kw">using</span> Row = <span class="type">int</span>;
+}
+
+cinema::Row row{<span class="num">3</span>};</code></pre>
+          </figure>
+          <dl>
+            <dt><code>namespace cinema { … }</code></dt><dd>Объединяет имена под общим именем <code>cinema</code>.</dd>
+            <dt><code>using Row = int;</code></dt><dd>Даёт типу <code>int</code> другое имя. Новый тип при этом не появляется.</dd>
+            <dt><code>cinema::Row</code></dt><dd>Взять имя <code>Row</code> из <code>cinema</code>. Так же читается <code>std::string</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="enums">
+        <div class="section-head"><h2 id="enums" tabindex="-1">Перечисление: enum class</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Два состояния билета</figcaption>
+            <pre><code><span class="kw">enum class</span> Ticket { free, sold };
+
+Ticket ticket = Ticket::free;
+<span class="type">bool</span> can_sell = (ticket == Ticket::free);</code></pre>
+          </figure>
+          <dl>
+            <dt><code>enum class Ticket { … };</code></dt><dd>Объявляет отдельный тип <code>Ticket</code> с именованными значениями <code>free</code> и <code>sold</code>.</dd>
+            <dt><code>Ticket::free</code></dt><dd>Значение принадлежит типу <code>Ticket</code>: его можно сравнить с другим <code>Ticket</code>, но нельзя неявно присвоить переменной типа <code>int</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="constants">
+        <div class="section-head"><h2 id="constants" tabindex="-1">const, constexpr и static_assert</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Настройка при запуске и проверка при сборке</figcaption>
+            <pre><code><span class="type">int</span> read_limit() { <span class="kw">return</span> <span class="num">12</span>; }
+<span class="kw">const</span> <span class="type">int</span> current = read_limit();
+
+<span class="kw">constexpr</span> <span class="type">int</span> capacity = <span class="num">24</span>;
+<span class="kw">static_assert</span>(capacity &gt; <span class="num">0</span>);</code></pre>
+          </figure>
+          <dl>
+            <dt><code>const int current</code></dt><dd>Число нельзя менять после создания. Начальное значение можно получить при выполнении программы.</dd>
+            <dt><code>constexpr int capacity</code></dt><dd>Тоже константа, но её начальное значение должно быть вычислимо при компиляции.</dd>
+            <dt><code>static_assert(условие)</code></dt><dd>Проверяет условие при компиляции. Если оно ложно, программа не соберётся.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="function">
+        <div class="section-head"><h2 id="function" tabindex="-1">Функция</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Определение функции</figcaption>
+            <pre><code><span class="type">bool</span> can_sell(<span class="type">int</span> left, <span class="type">int</span> count) {
+    <span class="kw">return</span> count &gt; <span class="num">0</span> &amp;&amp; count &lt;= left;
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>can_sell(5, 2)</code></dt><dd>Вызвать функцию: параметры <code>left</code> и <code>count</code> получат копии чисел 5 и 2.</dd>
+            <dt><code>return</code></dt><dd>Вернуть результат вызова. Его тип указан перед именем функции: здесь это <code>bool</code>.</dd>
+            <dt><code>&amp;&amp;</code></dt><dd>Логическое «и»: результат истинен, только если истинны оба условия.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="function-forms">
+        <div class="section-head"><h2 id="function-forms" tabindex="-1">Объявление, перегрузка и аргумент по умолчанию</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Две функции с именем twice</figcaption>
+            <pre><code><span class="type">int</span> twice(<span class="type">int</span> x = <span class="num">1</span>);
+
+<span class="type">int</span> twice(<span class="type">int</span> x) { <span class="kw">return</span> x + x; }
+<span class="type">double</span> twice(<span class="type">double</span> x) { <span class="kw">return</span> x + x; }</code></pre>
+          </figure>
+          <dl>
+            <dt><code>int twice(int x = 1);</code></dt><dd>Объявление без тела. Следующая строка с <code>{ … }</code> определяет ту же функцию.</dd>
+            <dt><code>twice()</code></dt><dd>Без аргумента используется значение по умолчанию: это вызов <code>twice(1)</code>, результат — 2.</dd>
+            <dt><code>twice(3)</code> и <code>twice(1.5)</code></dt><dd>Перегрузка — одно имя у разных функций. Здесь первый вызов выбирает вариант для <code>int</code>, второй — для <code>double</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="lambdas">
+        <div class="section-head"><h2 id="lambdas" tabindex="-1">Лямбда: как записать и вызвать</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Считаем билеты не дороже 500 · внутри функции, нужен <code>&lt;algorithm&gt;</code></figcaption>
+            <pre><code><span class="type">int</span> limit{<span class="num">500</span>};
+<span class="kw">auto</span> fits = [limit](<span class="type">int</span> price) -&gt; <span class="type">bool</span> {
+    <span class="kw">return</span> price &lt;= limit;
+};
+
+<span class="type">int</span> prices[]{<span class="num">350</span>, <span class="num">500</span>, <span class="num">800</span>};
+<span class="kw">auto</span> count = std::ranges::count_if(
+    prices, fits);</code></pre>
+          </figure>
+          <dl>
+            <dt><code>[limit](int price) -&gt; bool { … }</code></dt><dd>Лямбду можно вызвать как функцию. <code>[limit]</code> запоминает порог, <code>price</code> — цена при вызове. <code>-&gt; bool</code> задаёт тип результата; здесь компилятор может вывести его сам.</dd>
+            <dt><code>fits(350)</code> и <code>count_if(prices, fits)</code></dt><dd>Первое выражение вызывает лямбду и даёт <code>true</code>. Во втором передаём саму лямбду: алгоритм проверяет ею каждую цену и насчитывает два билета.</dd>
+            <dt><code>[](auto x) { return x + x; }</code></dt><dd>Пустые <code>[]</code> — без захвата; <code>auto</code> у параметра позволяет подставить тип аргумента при вызове.</dd>
+          </dl>
+        </div>
+        <div class="entry">
+          <figure>
+            <figcaption>Что увидит лямбда, когда остаток изменится?</figcaption>
+            <pre><code><span class="type">int</span> left{<span class="num">3</span>};
+<span class="kw">auto</span> trial = [left]() <span class="kw">mutable</span> {
+    <span class="kw">return</span> --left;
+};
+<span class="kw">auto</span> sell = [&amp;left]() { <span class="kw">return</span> --left; };
+
+left = <span class="num">8</span>;
+<span class="type">int</span> a = trial();
+<span class="type">int</span> b = sell();</code></pre>
+          </figure>
+          <dl>
+            <dt><code>[left]</code> и <code>mutable</code></dt><dd>В момент создания <code>trial</code> запомнила число 3. Слово <code>mutable</code> разрешает менять эту копию: первый вызов возвращает 2, исходный остаток по-прежнему 8.</dd>
+            <dt><code>[&amp;left]</code></dt><dd><code>sell()</code> уменьшает сам <code>left</code> с 8 до 7. Захват по ссылке не продлевает жизнь переменной: читать или менять её так можно, только пока она существует.</dd>
+            <dt><code>[=]</code> и <code>[&amp;]</code></dt><dd>Если не перечислять имена, это выбор по умолчанию для захватываемых локальных переменных: копировать значения или обращаться по ссылке.</dd>
+          </dl>
+        </div>
+        <p class="further">В учебнике: <a href="cpp_station1_modern_cpp.html#section=lambda-lifetime">что остаётся от захвата после возврата из функции</a>.</p>
+      </section>
+      <section aria-labelledby="templates">
+        <div class="section-head"><h2 id="templates" tabindex="-1">Шаблон функции: template и имя типа</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Определение шаблона и два вызова</figcaption>
+            <pre><code><span class="kw">template</span>&lt;<span class="kw">class</span> T&gt;
+T larger(T a, T b) {
+    <span class="kw">if</span> (a &lt; b) <span class="kw">return</span> b;
+    <span class="kw">return</span> a;
+}
+
+<span class="type">int</span> count = larger(<span class="num">2</span>, <span class="num">5</span>);
+<span class="type">double</span> price = larger&lt;<span class="type">double</span>&gt;(<span class="num">3</span>, <span class="num">2.5</span>);</code></pre>
+          </figure>
+          <dl>
+            <dt><code>template&lt;class T&gt;</code></dt><dd><code>T</code> — место для типа. Здесь <code>class</code> и <code>typename</code> взаимозаменяемы; подойдёт и обычный <code>int</code>.</dd>
+            <dt><code>larger(2, 5)</code></dt><dd>По двум аргументам типа <code>int</code> компилятор выводит <code>T = int</code>. Результат — 5.</dd>
+            <dt><code>larger&lt;double&gt;(3, 2.5)</code></dt><dd>Тип задан явно: оба параметра имеют тип <code>double</code>, поэтому 3 преобразуется в 3.0.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="exceptions">
+        <div class="section-head"><h2 id="exceptions" tabindex="-1">Исключения: try, throw, catch</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure><figcaption>Внутри функции · заголовок <code>&lt;stdexcept&gt;</code></figcaption><pre><code><span class="type">int</span> seats = -<span class="num">2</span>;
+<span class="type">bool</span> rejected = <span class="kw">false</span>;
+<span class="kw">try</span> {
+    <span class="kw">if</span> (seats &lt; <span class="num">0</span>)
+        <span class="kw">throw</span> std::invalid_argument(<span class="lit">"seats &lt; 0"</span>);
+} <span class="kw">catch</span> (<span class="kw">const</span> std::invalid_argument&amp;) {
+    rejected = <span class="kw">true</span>;
+}</code></pre></figure>
+          <dl>
+            <dt><code>throw</code></dt><dd>Прерывает обычный ход выполнения и передаёт ошибку подходящему обработчику. Здесь отрицательное число мест отвергнуто.</dd>
+            <dt><code>try { … } catch (const T&amp;) { … }</code></dt><dd>В <code>try</code> — обычный путь, в <code>catch</code> — что делать при такой ошибке. Если объект ошибки не нужен, ссылке можно не давать имя.</dd>
+            <dt><code>catch (...)</code></dt><dd>Обработчик для любого типа исключения; если обработчиков несколько, этот ставят последним.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="library">
+        <div class="section-head"><h2 id="library" tabindex="-1">Строка и вектор</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Полная программа</figcaption>
+            <pre><code><span class="kw">#include</span> <span class="lit">&lt;string&gt;</span>
+<span class="kw">#include</span> <span class="lit">&lt;vector&gt;</span>
+
+<span class="type">int</span> main() {
+    std::string name{<span class="lit">"Anna"</span>};
+    std::vector&lt;<span class="type">int</span>&gt; sales{<span class="num">2</span>, <span class="num">1</span>};
+    sales.push_back(<span class="num">4</span>);
+    std::vector&lt;<span class="type">int</span>&gt;* p = &amp;sales;
+    p-&gt;push_back(<span class="num">5</span>);
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>std::string</code> и <code>std::vector&lt;int&gt;</code></dt><dd>Строка текста и последовательность целых чисел, размер которой можно менять.</dd>
+            <dt><code>sales.push_back(4)</code></dt><dd>Через точку вызвать метод — функцию объекта. Здесь она добавляет 4 в конец вектора.</dd>
+            <dt><code>p-&gt;push_back(5)</code></dt><dd>Через указатель вызвать тот же метод: для этого <code>p</code> запись равнозначна <code>(*p).push_back(5)</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="input">
+        <div class="section-head"><h2 id="input" tabindex="-1">Ввод: одно слово или вся строка</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Внутри функции · заголовки <code>&lt;iostream&gt;</code>, <code>&lt;string&gt;</code></figcaption>
+            <pre><code>std::string command, title;
+<span class="kw">if</span> (std::cin &gt;&gt; command &amp;&amp;
+    std::getline(std::cin &gt;&gt; std::ws, title)) {
+    std::cout &lt;&lt; title &lt;&lt; <span class="lit">'\n'</span>;
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>std::cin &gt;&gt; command</code></dt><dd>Читает одно слово. При вводе <code>READ C++ Primer</code> в <code>command</code> попадёт <code>READ</code>; пробел после него останется во входном потоке.</dd>
+            <dt><code>std::getline(поток, title)</code></dt><dd>Читает до перевода строки, сохраняя внутренние пробелы. Сам перевод строки пропускает и не записывает в <code>title</code>.</dd>
+            <dt><code>std::ws</code></dt><dd>Перед чтением убирает пробелы и переводы строк: здесь получим <code>C++ Primer</code>. Если отступы или пустые строки важны, читай через <code>getline</code> без <code>ws</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="vector-access">
+        <div class="section-head"><h2 id="vector-access" tabindex="-1">У вектора: размер, индекс и скобки</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure><figcaption>Внутри функции · заголовок <code>&lt;vector&gt;</code></figcaption><pre><code>std::vector&lt;<span class="type">int</span>&gt; a(<span class="num">3</span>, <span class="num">7</span>);
+std::vector&lt;<span class="type">int</span>&gt; b{<span class="num">3</span>, <span class="num">7</span>};
+<span class="kw">auto</span> n = b.size();
+b.at(<span class="num">0</span>) = <span class="num">9</span>;
+<span class="type">int</span> last = b[<span class="num">1</span>];</code></pre></figure>
+          <dl>
+            <dt><code>a(3, 7)</code> и <code>b{3, 7}</code></dt><dd>В первом векторе три семёрки. Во втором фигурные скобки перечисляют сами элементы: тройку и семёрку.</dd>
+            <dt><code>size()</code> и <code>empty()</code></dt><dd>Первое даёт число элементов (здесь 2), второе проверяет, нет ли их вовсе.</dd>
+            <dt><code>b[i]</code> и <code>b.at(i)</code></dt><dd>Оба дают доступ к элементу. Для <code>[]</code> индекс обязан быть допустимым; <code>at()</code> при неверном индексе бросит исключение <code>std::out_of_range</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="iterators">
+        <div class="section-head"><h2 id="iterators" tabindex="-1">Итераторы: найти и изменить элемент</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Внутри функции · заголовки <code>&lt;algorithm&gt;</code>, <code>&lt;vector&gt;</code></figcaption>
+            <pre><code>std::vector&lt;<span class="type">int</span>&gt; seats{<span class="num">12</span>, <span class="num">14</span>, <span class="num">18</span>};
+<span class="kw">auto</span> it = std::find(seats.begin(),
+                    seats.end(), <span class="num">14</span>);
+<span class="kw">if</span> (it != seats.end()) {
+    *it = <span class="num">15</span>;
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>begin()</code> и <code>end()</code></dt><dd>Итераторы обозначают позиции. У непустого вектора <code>begin()</code> стоит на первом элементе, а <code>end()</code> — за последним; там элемента нет.</dd>
+            <dt><code>std::find(начало, конец, значение)</code></dt><dd>Возвращает позицию первого совпадения, а если совпадений нет — переданный конец диапазона.</dd>
+            <dt><code>*it = 15;</code></dt><dd>Меняет найденный элемент, а не позицию. Проверка перед записью нужна на случай, если 14 не найдётся.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="associative">
+        <div class="section-head"><h2 id="associative" tabindex="-1">Словарь: проверить ключ или создать запись</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Внутри функции · заголовок <code>&lt;map&gt;</code></figcaption>
+            <pre><code>std::map&lt;<span class="type">int</span>, <span class="type">int</span>&gt; votes;
+<span class="type">bool</span> known = votes.contains(<span class="num">7</span>);
+++votes[<span class="num">7</span>];
+<span class="kw">auto</span> it = votes.find(<span class="num">7</span>);
+<span class="kw">if</span> (it != votes.end()) {
+    ++it-&gt;second;
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>votes.contains(7)</code></dt><dd>Проверяет, есть ли ключ 7. В пустом словаре вернёт <code>false</code> и ничего не добавит.</dd>
+            <dt><code>++votes[7]</code></dt><dd>Если ключа нет, <code>[]</code> создаст запись. Для значения типа <code>int</code> начальное число — 0, после <code>++</code> станет 1.</dd>
+            <dt><code>votes.find(7)</code></dt><dd>Ищет без вставки. При успехе <code>it-&gt;first</code> — ключ, <code>it-&gt;second</code> — его значение. Последняя строка увеличивает счётчик до 2.</dd>
+            <dt><code>std::set&lt;int&gt;</code> · <code>&lt;set&gt;</code></dt><dd>Если нужны только сами ключи без значений, множество хранит их без повторов и тоже поддерживает <code>contains</code>.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="optional">
+        <div class="section-head"><h2 id="optional" tabindex="-1">Необязательное значение: std::optional</h2><a class="toc-return" href="#topics">↑ К темам</a></div>
+        <div class="entry">
+          <figure>
+            <figcaption>Внутри функции · заголовок <code>&lt;optional&gt;</code></figcaption>
+            <pre><code>std::optional&lt;<span class="type">int</span>&gt; score = std::nullopt;
+<span class="type">int</span> shown = score.value_or(-<span class="num">1</span>);
+score = <span class="num">0</span>;
+<span class="kw">if</span> (score) {
+    shown = *score;
+}</code></pre>
+          </figure>
+          <dl>
+            <dt><code>std::optional&lt;int&gt;</code></dt><dd>Либо хранит число, либо не хранит значения. <code>std::nullopt</code> означает второй случай; это не ноль.</dd>
+            <dt><code>score.value_or(-1)</code></dt><dd>Возвращает число из <code>score</code> или запасное <code>-1</code>. Сам <code>score</code> при этом не меняется.</dd>
+            <dt><code>if (score)</code> и <code>*score</code></dt><dd>Условие проверяет наличие значения, поэтому срабатывает и для 0. Внутри ветки <code>*score</code> даёт это число.</dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <p class="sheet-next"><a href="cpp_station0_oop_basics.html">К станции 0 · База ООП →</a></p>
+    <details class="sources">
+      <summary>Свериться с проектами стандартов C++20 и C++23</summary>
+      <p>Ссылки ведут к конкретным правилам в открытых проектах N4861 и N4950, а не к платным изданиям ISO.</p>
+    <p>Открытый проект C++20 N4861:
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/basic.start.main">функция main</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/narrow.stream.objects#3">стандартный вывод</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.init.list">инициализация в фигурных скобках</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.type.cv#4">const</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.ass">присваивание</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.if">if и else</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.call#7">передача аргументов</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.return">возврат результата</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.array#6">элементы массива</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.for">for</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.while">while</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.ranged">цикл по элементам</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.init.ref">ссылки</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.unary.op">операции * и &amp;</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.ref#2">точка и стрелка</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/string.classes">строки</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4861/vector.overview">векторы</a>.
+      В открытом проекте C++23 N4950:
+      <a href="https://timsong-cpp.github.io/cppwp/n4950/dcl.init.ref">ссылки</a>,
+      <a href="https://timsong-cpp.github.io/cppwp/n4950/stmt.ranged">цикл по элементам</a>.</p>
+      <ul>
+        <li><strong>Числа, символы, строки.</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/lex.icon">Целые числа</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/lex.fcon">дробные числа</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/lex.ccon">символы</a> и <a href="https://timsong-cpp.github.io/cppwp/n4861/lex.string">строки</a>.</li>
+        <li><strong>Деление и static_cast.</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.mul">Деление и остаток</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.static.cast">static_cast</a>.</li>
+        <li><strong>Битовые флаги.</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.shift">Сдвиги</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.bit.and">битовое И</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.or">ИЛИ</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.xor">исключающее ИЛИ</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.unary.op">инверсия</a>.</li>
+        <li><strong>&amp;&amp;, || и ? :.</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.log.and">Логическое «и»</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.log.or">«или»</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.cond">условный выбор</a>.</li>
+        <li><strong>switch, case и break.</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.switch">Выбор по значению</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.break">выход из switch</a>.</li>
+        <li><strong>const у указателя.</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.ptr#2">К чему относится const в объявлении указателя</a>.</li>
+        <li><strong>auto, auto&amp; и const auto&amp;.</strong> Открытые проекты: <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.spec.auto">C++20 · auto</a>, <a href="https://timsong-cpp.github.io/cppwp/n4950/dcl.type.auto.deduct#3">C++23 · вывод типа и фигурные скобки</a>.</li>
+        <li><strong>auto [a, b]: разбор пары.</strong> Открытые проекты: <a href="https://timsong-cpp.github.io/cppwp/n4861/pair.astuple">C++20 · доступ к частям пары</a>, <a href="https://timsong-cpp.github.io/cppwp/n4950/dcl.struct.bind">C++23 · структурные привязки</a>.</li>
+        <li><strong>namespace, using и ::.</strong> Проект C++20: <a href="https://timsong-cpp.github.io/cppwp/n4861/namespace.def">namespace</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/basic.lookup.qual#1">оператор ::</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.typedef#2">псевдоним типа</a>.</li>
+        <li><strong>enum class.</strong> Проект C++23: <a href="https://timsong-cpp.github.io/cppwp/n4950/dcl.enum">имена и значения перечисления</a>.</li>
+        <li><strong>const и constexpr.</strong> Проект C++20: <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.type.cv#4">const</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.constexpr#10">constexpr для переменной</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.pre#6">static_assert</a>.</li>
+        <li><strong>Перегрузка и аргумент по умолчанию.</strong> Проект C++20: <a href="https://timsong-cpp.github.io/cppwp/n4861/basic.def#2">объявление и определение</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.fct.default#1">аргумент по умолчанию</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/over.match">выбор перегрузки</a>.</li>
+        <li><strong>Лямбды и захваты.</strong> Открытые проекты: <a href="https://timsong-cpp.github.io/cppwp/n4861/expr.prim.lambda.closure#3">C++20 · вызов лямбды и mutable</a>, <a href="https://timsong-cpp.github.io/cppwp/n4950/expr.prim.lambda.capture">C++23 · захваты и время жизни</a>, <a href="https://timsong-cpp.github.io/cppwp/n4950/alg.count">C++23 · count_if</a>.</li>
+        <li><strong>Шаблон функции.</strong> Открытые проекты: <a href="https://timsong-cpp.github.io/cppwp/n4861/temp.param#2">параметр типа</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/temp.deduct.call#1">вывод типа при вызове</a>, <a href="https://timsong-cpp.github.io/cppwp/n4950/temp.arg.explicit">явно указанный тип</a>.</li>
+        <li><strong>try, throw и catch.</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/except.throw">Передача исключения</a> и <a href="https://timsong-cpp.github.io/cppwp/n4861/except.handle">выбор обработчика</a>.</li>
+        <li><strong>std::cin и getline.</strong> Проект C++20 N4861: <a href="https://timsong-cpp.github.io/cppwp/n4861/string.io">чтение в строку</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/istream.manip#2">пропуск пробелов с ws</a>.</li>
+        <li><strong>Размер, [] и at().</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/vector.cons">Создание вектора</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/sequence.reqmts">доступ к элементам</a> и <a href="https://timsong-cpp.github.io/cppwp/n4861/container.requirements.general">размер контейнера</a>.</li>
+        <li><strong>Итераторы и std::find.</strong> Проект C++20 N4861: <a href="https://timsong-cpp.github.io/cppwp/n4861/iterator.requirements.general#7">позиция за концом</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/alg.find#2">результат find</a>.</li>
+        <li><strong>std::map и std::set.</strong> Проект C++20 N4861: <a href="https://timsong-cpp.github.io/cppwp/n4861/associative.reqmts">ключи, find и contains</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/map.access">оператор [] у map</a>.</li>
+        <li><strong>std::optional и nullopt.</strong> Открытые проекты: <a href="https://timsong-cpp.github.io/cppwp/n4950/optional.ctor#2">пустой optional (C++23 N4950)</a>, <a href="https://timsong-cpp.github.io/cppwp/n4861/optional.observe">проверка и чтение значения (C++20 N4861)</a>.</li>
+        <li><strong>Управление циклом.</strong> <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.cont">continue</a> и <a href="https://timsong-cpp.github.io/cppwp/n4861/stmt.break">break</a>.</li>
+      </ul>
+    </details>
+  </footer>
+</body>
+</html>

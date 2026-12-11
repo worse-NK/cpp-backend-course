@@ -72,7 +72,7 @@ point-call-story .pcs-after {
   point-call-story .pcs-track { position: relative; }
   point-call-story .pcs-stage {
     position: sticky;
-    top: max(.35rem, env(safe-area-inset-top));
+    top: max(.35rem, env(safe-area-inset-top), var(--reader-tools-space, 0px));
     z-index: 2;
     box-sizing: border-box;
     width: 100%;
@@ -277,7 +277,7 @@ point-call-story .pcs-after {
       align-items: start;
     }
     point-call-story .pcs-stage {
-      top: clamp(1.25rem, 15vh, 7.5rem);
+      top: max(clamp(1.25rem, 15vh, 7.5rem), var(--reader-tools-space, 0px));
       padding: 1em;
     }
     point-call-story .pcs-link { height: 3.3em; }

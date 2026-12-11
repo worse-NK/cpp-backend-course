@@ -14,9 +14,6 @@
     align-items:start; gap:10px 18px; border-bottom:1px solid var(--course-line);
     justify-content:space-between; padding:4px 0 14px; margin:0 0 clamp(26px,3.7vw,55px);
   }
-  .edition-reader .edition-running-title .reader-brand {
-    display:inline-flex; align-items:center; min-height:28px; font:500 .87rem/1.45 var(--course-sans);
-  }
   .edition-reader .edition-running-title .reader-course-title {
     margin:2px 0 0; font:550 1rem/1.5 var(--course-sans); color:var(--course-ink); letter-spacing:0;
   }
@@ -134,6 +131,25 @@
   body.course-reader.edition-reader .reader-options[open] { width:100%; }
   body.edition-reader .edition-table :is(th, td) { padding:.45em; }
 }
+.edition-reader .reader-quick-nav {
+  position: sticky; top: 0; z-index: 4; min-width: 0; align-self: start;
+  grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0 .65rem;
+  padding-block: .2rem; background: var(--course-canvas); border-bottom: 1px solid var(--course-line);
+}
+.edition-reader .reader-quick-nav a {
+  display: inline-flex; align-items: center; gap: .22em; min-height: 2.45rem;
+  color: var(--course-accent); font: 500 .9rem/1.35 var(--course-sans); text-decoration: none;
+}
+.edition-reader .reader-quick-nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+body.course-reader.edition-reader .reader-header { grid-row: 2; padding-top: .65rem; }
+body.course-reader.edition-reader .reader-content { grid-row: 3; }
+body.course-reader.edition-reader .page > .station-map { grid-row: 1 / span 3; }
+html:has(.reader-quick-nav) {
+  --reader-tools-space: 3.2rem;
+  scroll-padding-block-start: var(--reader-tools-space);
+}
+@media print { .edition-reader .reader-quick-nav { display: none; } }
 /* A reference result, not an executable console. Keep the caption and copy
    target about the source, and do not highlight the program's messages. */
 .edition-reader .example-result {

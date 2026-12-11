@@ -74,6 +74,15 @@ Fonts; для шрифтов предусмотрена системная за�
 страниц и поведение их хранилища. Один скопированный HTML без соседних папок
 не содержит всего курса.
 
+Шпаргалка перед станцией 0 — отдельная страница `roadmap/cpp_syntax.html`,
+а не новая станция. Веб-сборка, локальный браузерный вариант и содержимое
+Electron берут страницу, её стили и навигацию из одного списка публикации.
+С карты памятка открывается как обычная страница. Из верхней строки станции
+она открывается отдельно: «Вернуться к чтению» закрывает памятку, не перезагружая
+страницу с текстом или начатым тестом.
+После правки примеров команда `python3 roadmap/tools/test_cpp_syntax.py`
+извлекает листинги из HTML, компилирует и проверяет их в режимах C++20 и C++23.
+
 ## Electron и Debian-пакет
 
 Содержимое приложения отдельно от движка:
@@ -101,8 +110,8 @@ Electron 45.2.3 в `desktop-course/.toolchain/`, сверяет опублико
 с закреплённой SHA-256, затем проверяет файлы при упаковке. Для первого
 получения движка нужен интернет; проверенная локальная копия используется повторно.
 
-Готовый пакет: `desktop-course/release/cpp-backend-course-desktop_1.6.0_amd64.deb`
-для версии приложения 1.6.0. Версия берётся из
+Готовый пакет: `desktop-course/release/cpp-backend-course-desktop_1.7.0_amd64.deb`
+для версии приложения 1.7.0. Версия берётся из
 `desktop-course/app/package.json`, а не угадывается по номеру коммита.
 Повторная сборка не должна молча перезаписывать уже выпущенный пакет:
 используй другую выходную папку через `deb --output` или повысь версию для нового выпуска.
@@ -110,7 +119,7 @@ Electron 45.2.3 в `desktop-course/.toolchain/`, сверяет опублико
 Установка — отдельное действие:
 
 ```sh
-sudo apt install ./desktop-course/release/cpp-backend-course-desktop_1.6.0_amd64.deb
+sudo apt install ./desktop-course/release/cpp-backend-course-desktop_1.7.0_amd64.deb
 cpp-backend-course-desktop
 ```
 
@@ -164,6 +173,7 @@ Chromium и Python с модулем `websocket`:
 
 ```sh
 python3 tools/course.py local
+/usr/bin/python3 desktop-course/tests/test_syntax_reference_browser.py --roadmap build/local/roadmap
 COURSE_ALL_LESSONS=1 /usr/bin/python3 desktop-course/tests/test_reading_edition_browser.py --roadmap build/local/roadmap
 ```
 

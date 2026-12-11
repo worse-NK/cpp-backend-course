@@ -36,7 +36,7 @@ INSTRUCTIONS_NAME = 'PUBLISH.txt'
 # Deliberately not globbing the workspace: a future .env, report, binary, or test
 # cannot silently become public. New learner downloads must be added explicitly.
 PAGES = (
-    'cpp_backend_roadmap.html', 'cpp_basic_level.html',
+    'cpp_backend_roadmap.html', 'cpp_basic_level.html', 'cpp_syntax.html',
     'cpp_project_device_monitoring.html', 'cpp_station9_databases_intro.html',
     'object_lifetime_demo.html', 'sql_trainer.html', 'visual_labs.html',
     'security_sql_demo.html', 'security_labs.html', 'distributed_lab.html',
@@ -44,6 +44,7 @@ PAGES = (
     'network_setup_lab.html', 'vpn_tunnels_lab.html',
 )
 ASSETS = (
+    'cpp-syntax.css', 'cpp-syntax-return.js',
     'point-call-story.js', 'point-call-story.css',
     'reading-scenes.js', 'reading-scenes.css',
     'home.css', 'edition-home.css', 'edition-reader.css', 'station.css', 'station-app.js', 'cheatsheet.css', 'cheatsheet.js',

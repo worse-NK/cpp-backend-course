@@ -2,7 +2,7 @@
 <html lang="ru" class="course-dark">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" data-course-security="1" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-MlMTB+E00FbRpjF9bQmWv9k7scjyTZWLNx/Nht7hOac=&#x27; &#x27;sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z&#x27; &#x27;sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob:; connect-src &#x27;none&#x27;; worker-src &#x27;self&#x27; blob:; frame-src &#x27;self&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" data-course-security="1" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-rgtLuGhpvGQMaQH+UwnMZ3IwJQ6+12Epl8AdR1QylhE=&#x27; &#x27;sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z&#x27; &#x27;sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob:; connect-src &#x27;none&#x27;; worker-src &#x27;self&#x27; blob:; frame-src &#x27;self&#x27;; form-action &#x27;none&#x27;">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Курс · C++ и backend-разработка</title>
 <link rel="stylesheet" href="assets/home.css?v=20261022-facts" />
@@ -32,7 +32,7 @@
 <meta name="theme-color" content="#192730">
 <link rel="stylesheet" href="assets/course-theme.css?v=4b6f4f70fb3b">
 <link rel="stylesheet" href="assets/course-dark-surfaces.css?v=a50d1a13466e">
-<link rel="stylesheet" href="assets/edition-home.css?v=f86fe5bf2abd">
+<link rel="stylesheet" href="assets/edition-home.css?v=d531147907d5">
 </head>
 <body class="course-dark course-support course-page-home reading-edition-home">
 <div id="root"></div>
@@ -1374,7 +1374,16 @@ function App() {
                     h("div", null, h("button", { onClick: expandAll }, "Раскрыть всё"), h("button", { onClick: collapseAll }, "Свернуть всё"))),
                 groups.map(group => h("section", { id: group.id, tabIndex:-1, className: "home-course-group" + (group.indices.every(index => !DATA.stages[index].station) ? " home-planned" : ""), key: group.id, "aria-labelledby": group.id + "-title" },
                     h("div", { className: "home-group-intro" }, h("p", { className: "home-eyebrow" }, group.label), h("h3", { id: group.id + "-title" }, group.title), h("p", null, group.description)),
-                    h("div", { className: "home-group-stages" }, group.indices.map(i => h(Stage, { key: DATA.stages[i].id, stage: DATA.stages[i], index: i, done: !!store[DATA.stages[i].id], expanded: !!expanded[i], onToggleDone: () => toggleDone(DATA.stages[i].id), onToggleExpand: () => toggleExpand(i), isLast: i === group.indices[group.indices.length - 1] }))))),
+                    h("div", { className: "home-group-stages" }, group.indices.flatMap(i => {
+                        const stage = DATA.stages[i];
+                        const stop = h(Stage, {key:stage.id, stage, index:i, done:!!store[stage.id], expanded:!!expanded[i], onToggleDone:() => toggleDone(stage.id), onToggleExpand:() => toggleExpand(i), isLast:i === group.indices[group.indices.length - 1]});
+                        if (stage.id !== "oop-basics") return [stop];
+                        const syntax = h("a", {key:"syntax-reference", id:"syntax-reference-stop", className:"edition-syntax-stop", href:"cpp_syntax.html", "data-syntax-origin":"roadmap"},
+                            h("span", {className:"syntax-stop-mark", "aria-hidden":true}, "{ }"),
+                            h("span", null, h("strong", null, "Шпаргалка по синтаксису C++"), h("small", null, "Перед станцией 0, по желанию: ссылки, auto, лямбды и другие записи.")),
+                            h("span", {className:"syntax-stop-arrow", "aria-hidden":true}, "→"));
+                        return [syntax, stop];
+                    })))),
                 h("div", { className: "home-reset-row" }, h("small", null, "Отметки сохраняются в этом браузере. Они не заменяют проверку знаний."), h("button", { onClick: resetAll }, "Сбросить отметки"))),
             h("section", { id: "library", className: "home-library", "aria-labelledby": "library-title" },
                 h("div", { className: "home-section-heading" }, h("div", null, h("h2", { id: "library-title" }, "Материалы под рукой"))),
